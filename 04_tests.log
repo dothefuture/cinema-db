@@ -1,0 +1,29 @@
+BEGIN
+SET
+CREATE FUNCTION
+                                             reject                                              
+-------------------------------------------------------------------------------------------------
+ OK 23505 duplicate key value violates unique constraint "hall_pkey"
+ OK 23503 insert or update on table "seat" violates foreign key constraint "seat_hall_id_fkey"
+ OK 23514 new row for relation "tariff" violates check constraint "tariff_base_check"
+ OK 23505 duplicate key value violates unique constraint "one_active"
+ OK 23505 duplicate key value violates unique constraint "one_active"
+ OK P0001 Wrong hall
+ OK 23P01 conflicting key value violates exclusion constraint "screening_hall_id_tstzrange_excl"
+ OK P0001 Immutable ticket fields
+(8 rows)
+
+UPDATE 1
+        reject         
+-----------------------
+ OK P0001 Sales closed
+(1 row)
+
+INSERT 0 1
+        reject         
+-----------------------
+ OK P0001 Sales closed
+(1 row)
+
+DO
+ROLLBACK

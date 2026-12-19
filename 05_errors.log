@@ -1,0 +1,24 @@
+01  23505  duplicate key value violates unique constraint "hall_pkey"
+02  23503  insert or update on table "seat" violates foreign key constraint "seat_hall_id_fkey"
+03  23505  duplicate key value violates unique constraint "viewer_email_key"
+04  23514  new row for relation "film" violates check constraint "film_minutes_check"
+05  23514  new row for relation "hall" violates check constraint "hall_capacity_check"
+06  23514  new row for relation "seat_type" violates check constraint "seat_type_factor_check"
+07  23514  new row for relation "seat" violates check constraint "seat_row_no_check"
+08  23514  new row for relation "seat" violates check constraint "seat_num_check"
+09  23514  new row for relation "tariff" violates check constraint "tariff_base_check"
+10  23514  new row for relation "screening" violates check constraint "screening_check"
+11  23514  new row for relation "screening" violates check constraint "screening_state_check"
+12  23514  new row for relation "employee" violates check constraint "employee_job_check"
+13  23514  new row for relation "ticket" violates check constraint "ticket_price_check"
+14  23514  new row for relation "ticket" violates check constraint "ticket_state_check"
+15  23505  duplicate key value violates unique constraint "one_active"
+16  23505  duplicate key value violates unique constraint "one_active"
+17  P0001  Wrong hall
+18  23P01  conflicting key value violates exclusion constraint "screening_hall_id_tstzrange_excl"
+19  P0001  Immutable ticket fields
+20  P0001  Sales closed
+21  P0001  Sales closed
+22  P0001  Seat plan in use
+23  P0001  Duration in use
+24  P0001  Hall in use

@@ -23,3 +23,19 @@ GROUP BY h.id HAVING h.capacity<>count(a.id);
 SELECT date_trunc('month',s.starts)::date AS show_month,sum(t.revenue) FROM totals t
 JOIN screening s ON t.id=s.id GROUP BY 1 ORDER BY 1;
 
+
+-- 9. Три наиболее посещаемых показа с ценой среднего билета
+WITH paid AS (SELECT screening_id,count(*) AS qty,round(avg(price),2) AS mean_price
+ FROM ticket WHERE state='sold' GROUP BY screening_id)
+SELECT p.*,v.title FROM paid p JOIN totals v ON v.id=p.screening_id
+ORDER BY qty DESC,screening_id LIMIT 3;
+-- 10. Экран выбора мест. Свободные, забронированные и проданные кресла
+SELECT a.row_no,a.num,k.name,coalesce(t.state,'free') AS status,
+ coalesce(t.price,round(k.factor*r.base,2)) AS price
+FROM screening s JOIN seat a ON a.hall_id=s.hall_id JOIN seat_type k ON k.id=a.type_id
+JOIN tariff r ON r.id=s.tariff_id LEFT JOIN ticket t ON t.screening_id=s.id
+ AND t.seat_id=a.id AND t.state IN ('held','sold')
+WHERE s.id=1 ORDER BY a.row_no,a.num;
+-- 11. Поиск показов по названию фильма
+SELECT f.title,s.starts FROM film f JOIN screening s ON s.film_id=f.id
+WHERE lower(f.title)=lower('Перрон') AND s.state='planned' ORDER BY s.starts;
